@@ -1,0 +1,118 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  background: #f3f3f3;
+  color: #333;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.post {
+  padding: 15px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.post-text {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.post-coordinates {
+  color: #777;
+  font-size: 13px;
+}
+
+.post-date {
+  margin-top: 8px;
+  color: #999;
+  font-size: 12px;
+}
+
+.post-form {
+  display: flex;
+  gap: 10px;
+}
+
+.post-form input,
+#coordinate-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #0d6efd;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0b5ed7;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgb(0 0 0 / 50%);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  border-radius: 8px;
+  background: white;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+#coordinate-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#cancel-modal {
+  background: #6c757d;
+}

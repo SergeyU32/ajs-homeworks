@@ -45,12 +45,19 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build Timeline
+        working-directory: timeline
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepare Pages
         run: |
-          mkdir -p deploy/sse-ws deploy/anim
+          mkdir -p deploy/sse-ws deploy/anim deploy/timeline
           cp -r events/dist/. deploy/
           cp -r sse-ws/dist/. deploy/sse-ws/
           cp -r anim/dist/. deploy/anim/
+          cp -r timeline/dist/. deploy/timeline/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
