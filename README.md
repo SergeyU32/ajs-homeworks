@@ -27,3 +27,5 @@
 11. [x] [Символы, итераторы, генераторы](symbols-iterators-generators)
 12. [x] [TypeScript](typescript)
 13. [x] [Анимации и CSS](anim) — [GitHub Pages](https://sergeyu32.github.io/ajs-homeworks/anim/)
+
+14. [ ] [Loading Styling](workers) — [GitHub Pages](https://sergeyu32.github.io/ajs-homeworks/workers/)

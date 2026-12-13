@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Styling</title>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Новости</h1>
+    </header>
+
+    <main class="content">
+      <section id="loading" class="loading">
+        <article class="skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+          <div class="skeleton skeleton-image"></div>
+        </article>
+
+        <article class="skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+          <div class="skeleton skeleton-image"></div>
+        </article>
+      </section>
+
+      <section id="posts" class="posts hidden"></section>
+
+      <section id="error" class="error hidden">
+        <h2>Не удалось загрузить данные</h2>
+        <p>Проверьте подключение к интернету и попробуйте ещё раз.</p>
+        <button id="retry">Повторить</button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
