@@ -39,11 +39,18 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build Animations
+        working-directory: anim
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepare Pages
         run: |
-          mkdir -p deploy/sse-ws
+          mkdir -p deploy/sse-ws deploy/anim
           cp -r events/dist/. deploy/
           cp -r sse-ws/dist/. deploy/sse-ws/
+          cp -r anim/dist/. deploy/anim/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
