@@ -1,7 +1,7 @@
 
 import './style.css';
 
-const API_URL = 'http://localhost:3000/api/posts';
+const API_URL = 'https://workers-server-a6gs.onrender.com/api/posts';
 
 const loading = document.querySelector('#loading');
 const postsContainer = document.querySelector('#posts');
