@@ -2,31 +2,59 @@
 
 [![Build](https://github.com/SergeyU32/ajs-homeworks/actions/workflows/deploy.yml/badge.svg)](https://github.com/SergeyU32/ajs-homeworks/actions)
 
-Демо: https://sergeyu32.github.io/ajs-homeworks/sse-ws/
+Демо интерфейса: https://sergeyu32.github.io/ajs-homeworks/sse-ws/
 
-## Запуск проекта
+## Запуск проекта локально
 
-1. Установить зависимости:
+Для работы чата необходимо запустить backend и frontend в двух отдельных терминалах.
 
-   ```bash
-   npm install
-   ```
+### 1. Запуск backend
 
-2. Запустить backend-сервер из папки `backend`:
+Перейти в папку backend:
 
-   ```bash
-   npm start
-   ```
+```bash
+cd sse-ws/backend
+```
 
-3. Запустить frontend из папки `sse-ws`:
+Установить зависимости:
 
-   ```bash
-   npm start
-   ```
+```bash
+npm install
+```
 
-4. Открыть http://localhost:8080/
+Запустить сервер:
 
-## Сборка
+```bash
+npm start
+```
+
+Backend запустится на `http://localhost:3000`.
+
+### 2. Запуск frontend
+
+Открыть второй терминал и перейти в папку frontend:
+
+```bash
+cd sse-ws
+```
+
+Установить зависимости:
+
+```bash
+npm install
+```
+
+Запустить frontend:
+
+```bash
+npm start
+```
+
+Открыть в браузере: http://localhost:8080/
+
+## Сборка frontend
+
+Из папки `sse-ws` выполнить:
 
 ```bash
 npm run build
