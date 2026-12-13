@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,6 +7,21 @@
   <title>Чат</title>
 </head>
 <body>
+  <div id="login-modal" class="login-modal">
+    <form id="login-form" class="login-form">
+      <h2>Добро пожаловать!</h2>
+      <p>Введите ваше имя для входа в чат</p>
+      <input
+        id="username-input"
+        type="text"
+        placeholder="Ваше имя"
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Войти</button>
+    </form>
+  </div>
+
   <div class="chat">
     <aside class="users">
       <h2>Участники</h2>

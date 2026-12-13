@@ -1,54 +1,46 @@
+
 import './css/style.css';
 
 const usersList = document.querySelector('#users-list');
 const messages = document.querySelector('#messages');
 const messageForm = document.querySelector('#message-form');
 const messageInput = document.querySelector('#message-input');
+
+const loginModal = document.querySelector('#login-modal');
+const loginForm = document.querySelector('#login-form');
+const usernameInput = document.querySelector('#username-input');
+
 const SERVER_URL = 'http://localhost:3000';
 
 let currentUser = null;
-
-async function registerUser() {
-  while (!currentUser) {
-    const name = prompt('Введите ваше имя:');
-
-    if (name === null) {
-      return false;
-    }
-
-    if (!name.trim()) {
-      alert('Имя не может быть пустым!');
-      continue;
-    }
-
-    try {
-      const response = await fetch(`${SERVER_URL}/new-user`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ name: name.trim() }),
-      });
-
-      const result = await response.json();
-
-      if (result.status === 'ok') {
-        currentUser = result.user;
-        return true;
-      }
-
-      alert('Это имя уже занято. Выберите другое.');
-    } catch (error) {
-      alert('Не удалось подключиться к серверу чата.');
-      console.error(error);
-      return false;
-    }
-  }
-
-  return true;
-}
-
 let socket = null;
+
+async function registerUser(name) {
+  try {
+    const response = await fetch(`${SERVER_URL}/new-user`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ name: name.trim() }),
+    });
+
+    const result = await response.json();
+
+    if (result.status === 'ok') {
+      currentUser = result.user;
+      loginModal.style.display = 'none';
+      connectWebSocket();
+      return;
+    }
+
+    alert('Это имя уже занято. Выберите другое.');
+    usernameInput.focus();
+  } catch (error) {
+    alert('Не удалось подключиться к серверу чата.');
+    console.error(error);
+  }
+}
 
 function connectWebSocket() {
   socket = new WebSocket('ws://localhost:3000');
@@ -100,6 +92,19 @@ function renderMessage(data) {
   messages.scrollTop = messages.scrollHeight;
 }
 
+loginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const name = usernameInput.value.trim();
+
+  if (!name) {
+    alert('Введите имя!');
+    return;
+  }
+
+  registerUser(name);
+});
+
 messageForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
@@ -117,18 +122,6 @@ messageForm.addEventListener('submit', (event) => {
 
   messageInput.value = '';
 });
-
-async function init() {
-  const registered = await registerUser();
-
-  if (!registered) {
-    return;
-  }
-
-  connectWebSocket();
-}
-
-init();
 
 window.addEventListener('beforeunload', () => {
   if (socket && socket.readyState === WebSocket.OPEN) {

@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -103,5 +104,60 @@ body {
 }
 
 .message-form button:hover {
+  background: #2563d8;
+}
+
+/* Окно регистрации */
+
+.login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 350px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.login-form h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.login-form p {
+  margin: 0;
+  text-align: center;
+  color: #666;
+}
+
+.login-form input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.login-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background: #3478f6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-form button:hover {
   background: #2563d8;
 }
