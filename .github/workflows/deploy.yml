@@ -1,5 +1,5 @@
 
-name: Deploy Goblin Game
+name: Deploy Projects
 
 on:
   push:
@@ -27,18 +27,28 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
+      - name: Build Goblin Game
         working-directory: events
-        run: yarn install --frozen-lockfile
+        run: |
+          yarn install --frozen-lockfile
+          yarn build
 
-      - name: Build
-        working-directory: events
-        run: yarn build
+      - name: Build Chat
+        working-directory: sse-ws
+        run: |
+          npm ci
+          npm run build
+
+      - name: Prepare Pages
+        run: |
+          mkdir -p deploy/sse-ws
+          cp -r events/dist/. deploy/
+          cp -r sse-ws/dist/. deploy/sse-ws/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: events/dist
+          path: deploy
 
   deploy:
     environment:
